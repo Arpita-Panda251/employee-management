@@ -1,251 +1,365 @@
 
-type StatItem = {
-  title: string;
-  value: string;
-  description: string;
-  icon: string;
-  color: string;
-  iconBg: string;
-};
+import {
+  Users,
+  UserRoundPlus,
+  UserCheck,
+  BookOpen,
+  Clock,
+  ArrowUpRight,
+  Plus,
+  GraduationCap,
+  CalendarDays,
+  Sparkles,
+  Activity,
+  TrendingUp,
+} from "lucide-react";
 
-const statistics: StatItem[] = [
-  {
-    title: "Total Employee",
-    value: "120",
-    description: "Employee registered",
-    icon: "👥",
-    color: "border-blue-100 bg-blue-50/70",
-    iconBg: "bg-blue-100",
-  },
-  {
-    title: "Active Employee",
-    value: "108",
-    description: "Currently active",
-    icon: "✓",
-    color: "border-emerald-100 bg-emerald-50/70",
-    iconBg: "bg-emerald-100 text-emerald-600",
-  },
-  {
-    title: "New Employee",
-    value: "12",
-    description: "Recently added",
-    icon: "＋",
-    color: "border-purple-100 bg-purple-50/70",
-    iconBg: "bg-purple-100 text-purple-600",
-  },
-  {
-    title: "Learning Modules",
-    value: "6",
-    description: "M1 learning milestones",
-    icon: "🎓",
-    color: "border-orange-100 bg-orange-50/70",
-    iconBg: "bg-orange-100",
-  },
-];
-
-const quickLinks = [
-  { label: "View Employee", icon: "👥", link: "/employee" },
-  { label: "Access Learning", icon: "🎓", link: "/learning" },
-  { label: "Check Reports", icon: "📊", link: "/reports" },
-  { label: "Update Profile", icon: "👤", link: "/profile" },
-];
+import { Link } from "react-router-dom";
 
 function Dashboard() {
+  const stats = [
+    {
+      title: "Total Employees",
+      value: "120",
+      description: "Registered employees",
+      icon: Users,
+      color: "text-blue-600",
+      bg: "bg-blue-50",
+      border: "border-blue-100",
+    },
+    {
+      title: "Active Employees",
+      value: "108",
+      description: "Currently active",
+      icon: UserCheck,
+      color: "text-emerald-600",
+      bg: "bg-emerald-50",
+      border: "border-emerald-100",
+    },
+    {
+      title: "New Employees",
+      value: "12",
+      description: "Recently onboarded",
+      icon: UserRoundPlus,
+      color: "text-violet-600",
+      bg: "bg-violet-50",
+      border: "border-violet-100",
+    },
+    {
+      title: "Learning Modules",
+      value: "6",
+      description: "Available modules",
+      icon: BookOpen,
+      color: "text-amber-600",
+      bg: "bg-amber-50",
+      border: "border-amber-100",
+    },
+  ];
+
+  const activities = [
+    {
+      title: "New employee added",
+      description: "A new employee record was created.",
+      time: "Recently",
+      icon: UserRoundPlus,
+      color: "bg-blue-100 text-blue-600",
+    },
+    {
+      title: "Employee profile updated",
+      description: "An employee profile was successfully updated.",
+      time: "Recently",
+      icon: UserCheck,
+      color: "bg-emerald-100 text-emerald-600",
+    },
+    {
+      title: "New learning module available",
+      description: "A new learning module is available.",
+      time: "Recently",
+      icon: BookOpen,
+      color: "bg-violet-100 text-violet-600",
+    },
+  ];
+
+  const quickActions = [
+    {
+      title: "Add Employee",
+      description: "Create a new employee record.",
+      icon: UserRoundPlus,
+      path: "/employee",
+      color: "bg-blue-50 text-blue-600",
+      hover: "hover:border-blue-300 hover:bg-blue-50/70",
+    },
+    {
+      title: "View Employees",
+      description: "Manage your employee records.",
+      icon: Users,
+      path: "/employee",
+      color: "bg-emerald-50 text-emerald-600",
+      hover: "hover:border-emerald-300 hover:bg-emerald-50/70",
+    },
+    {
+      title: "Learning Modules",
+      description: "Explore available learning modules.",
+      icon: GraduationCap,
+      path: "/learning",
+      color: "bg-violet-50 text-violet-600",
+      hover: "hover:border-violet-300 hover:bg-violet-50/70",
+    },
+    {
+      title: "Attendance",
+      description: "View employee attendance details.",
+      icon: CalendarDays,
+      path: "/attendance",
+      color: "bg-amber-50 text-amber-600",
+      hover: "hover:border-amber-300 hover:bg-amber-50/70",
+    },
+  ];
+
   return (
-    <div className="min-h-full space-y-7 pb-8">
+    <div className="w-full space-y-8">
 
-      {/* Welcome Banner */}
-      <section className="relative overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-r from-blue-100 via-blue-50 to-indigo-100 px-7 py-10 md:px-10">
+      {/* Welcome Section */}
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-600 p-6 shadow-lg shadow-blue-900/10 sm:p-8 lg:p-9">
 
-        <div className="relative z-10 max-w-2xl">
-          <span className="inline-block rounded-full bg-white/80 px-4 py-1.5 text-xs font-semibold text-blue-700">
-            EMPLOYEE MANAGEMENT PORTAL
-          </span>
+        {/* Background Decorations */}
+        <div className="pointer-events-none absolute -right-12 -top-24 h-64 w-64 rounded-full border-[35px] border-white/10" />
 
-          <h1 className="mt-5 text-2xl font-bold tracking-tight text-slate-800 md:text-3xl">
-            Welcome to Employee Hub! 👋
-          </h1>
+        <div className="pointer-events-none absolute -bottom-28 right-40 h-64 w-64 rounded-full bg-white/5" />
 
-          <p className="mt-3 text-sm leading-6 text-slate-600 md:text-base">
-            Here's an overview of your employee management system.
-            Manage your team, track progress and stay updated.
-          </p>
+        <div className="relative z-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
 
-          <div className="mt-6 h-1.5 w-16 rounded-full bg-blue-600" />
-        </div>
-
-        <div className="pointer-events-none absolute -right-10 -top-16 h-64 w-64 rounded-full bg-blue-200/40" />
-        <div className="pointer-events-none absolute -bottom-28 right-40 h-64 w-64 rounded-full bg-indigo-200/40" />
-
-        <div className="absolute bottom-5 right-8 hidden text-8xl opacity-20 lg:block">
-          🏢
-        </div>
-      </section>
-
-      {/* Statistics Cards */}
-      <section>
-        <div className="mb-5 flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-bold text-slate-800">
-              Dashboard Overview
-            </h2>
-            <p className="mt-1 text-sm text-slate-500">
-              Your employee statistics at a glance
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-blue-50">
+              <Sparkles size={14} />
+              Employee Management Dashboard
+            </div>
+
+            <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
+              Welcome back, Arpita!
+            </h1>
+
+            <p className="mt-3 max-w-xl text-sm leading-6 text-blue-100 sm:text-base">
+              Here's an overview of your organization and what's happening today.
             </p>
           </div>
 
-          <span className="rounded-lg bg-slate-100 px-3 py-2 text-xs font-medium text-slate-600">
-            Overall Statistics
-          </span>
+          <Link
+            to="/employee"
+            className="inline-flex w-fit shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-blue-700 shadow-md transition duration-200 hover:-translate-y-1 hover:bg-blue-50 hover:shadow-lg"
+          >
+            <Plus size={19} />
+            Add Employee
+          </Link>
+
+        </div>
+      </section>
+
+      {/* Organization Overview */}
+      <section>
+
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+
+          <div>
+            <div className="flex items-center gap-2">
+              <h2 className="text-xl font-bold tracking-tight text-slate-800">
+                Organization Overview
+              </h2>
+            </div>
+
+            <p className="mt-1 text-sm text-slate-500">
+              A quick look at your employee statistics.
+            </p>
+          </div>
+
+          <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-500 shadow-sm">
+            <TrendingUp size={15} className="text-emerald-600" />
+            Current Overview
+          </div>
+
         </div>
 
+        {/* Statistics Cards */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {statistics.map((item) => (
-            <div
-              key={item.title}
-              className={`group rounded-2xl border p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg ${item.color}`}
-            >
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-slate-600">
-                    {item.title}
+
+          {stats.map((stat) => {
+            const Icon = stat.icon;
+
+            return (
+              <div
+                key={stat.title}
+                className={`group rounded-2xl border ${stat.border} bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg`}
+              >
+
+                <div className="flex items-start justify-between gap-3">
+
+                  <div
+                    className={`flex h-12 w-12 items-center justify-center rounded-xl ${stat.bg} ${stat.color}`}
+                  >
+                    <Icon size={23} />
+                  </div>
+
+                  <span className="rounded-lg bg-slate-50 p-2 text-slate-400 transition group-hover:bg-blue-50 group-hover:text-blue-600">
+                    <ArrowUpRight size={17} />
+                  </span>
+
+                </div>
+
+                <div className="mt-5">
+
+                  <h3 className="text-3xl font-bold tracking-tight text-slate-800">
+                    {stat.value}
+                  </h3>
+
+                  <p className="mt-1 text-sm font-semibold text-slate-700">
+                    {stat.title}
                   </p>
 
-                  <h3 className="mt-3 text-3xl font-bold tracking-tight text-slate-800">
-                    {item.value}
-                  </h3>
-                </div>
+                  <p className="mt-1 text-xs text-slate-400">
+                    {stat.description}
+                  </p>
 
-                <div
-                  className={`flex h-14 w-14 items-center justify-center rounded-2xl text-2xl shadow-sm ${item.iconBg}`}
-                >
-                  {item.icon}
                 </div>
               </div>
+            );
+          })}
 
-              <div className="mt-5 flex items-center justify-between">
-                <p className="text-xs text-slate-500">
-                  {item.description}
-                </p>
-
-                <span className="text-lg text-slate-400 transition group-hover:translate-x-1">
-                  →
-                </span>
-              </div>
-            </div>
-          ))}
         </div>
       </section>
 
-      {/* Learning and Quick Links */}
-      <section className="grid grid-cols-1 gap-6 xl:grid-cols-3">
+      {/* Quick Actions */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md sm:p-6 lg:p-7">
 
-        {/* Learning Card */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm xl:col-span-2">
+        <div className="mb-6 flex items-center justify-between gap-3">
 
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-                Current Learning Milestone
-              </span>
+          <div>
+            <h2 className="text-xl font-bold tracking-tight text-slate-800">
+              Quick Actions
+            </h2>
 
-              <h2 className="mt-3 text-xl font-bold text-slate-800">
-                M1 – Advanced JavaScript & TypeScript
-              </h2>
-
-              <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-                Strengthen your JavaScript fundamentals and learn
-                to develop type-safe React applications.
-              </p>
-            </div>
-
-            <span className="rounded-full bg-blue-50 px-4 py-2 text-xs font-semibold text-blue-600">
-              In Progress
-            </span>
-          </div>
-
-          <div className="mt-8">
-            <div className="mb-3 flex items-center justify-between">
-              <span className="text-sm font-medium text-slate-600">
-                Learning Progress
-              </span>
-
-              <span className="text-sm font-bold text-slate-800">
-                0%
-              </span>
-            </div>
-
-            <div
-              className="h-3 overflow-hidden rounded-full bg-slate-100"
-              role="progressbar"
-              aria-valuenow={0}
-              aria-valuemin={0}
-              aria-valuemax={100}
-            >
-              <div className="h-full w-0 rounded-full bg-blue-600" />
-            </div>
-
-            <p className="mt-3 text-xs text-slate-400">
-              Start your learning journey today!
+            <p className="mt-1 text-sm text-slate-500">
+              Access frequently used features quickly.
             </p>
           </div>
 
-          <div className="mt-7">
-            <a
-              href="/learning"
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-blue-200 transition hover:bg-blue-700"
-            >
-              Start Learning
-              <span>→</span>
-            </a>
+          <div className="hidden h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 sm:flex">
+            <Activity size={20} />
           </div>
+
         </div>
 
-        {/* Quick Links */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
-          <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-xl">
-              ⚡
-            </div>
+          {quickActions.map((action) => {
+            const Icon = action.icon;
 
-            <div>
-              <h2 className="font-bold text-slate-800">
-                Quick Links
-              </h2>
-              <p className="text-xs text-slate-500">
-                Quick access to important pages
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            {quickLinks.map((item) => (
-              <a
-                key={item.label}
-                href={item.link}
-                className="flex items-center justify-between rounded-xl px-3 py-3 transition hover:bg-blue-50"
+            return (
+              <Link
+                key={action.title}
+                to={action.path}
+                className={`group flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 transition duration-200 hover:-translate-y-1 hover:shadow-md ${action.hover}`}
               >
-                <div className="flex items-center gap-3">
-                  <span className="text-lg">{item.icon}</span>
-                  <span className="text-sm font-medium text-slate-600">
-                    {item.label}
-                  </span>
+
+                <div
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${action.color}`}
+                >
+                  <Icon size={23} />
                 </div>
 
-                <span className="text-lg text-slate-400">›</span>
-              </a>
-            ))}
-          </div>
+                <div className="min-w-0 flex-1">
+
+                  <h3 className="text-sm font-bold text-slate-800">
+                    {action.title}
+                  </h3>
+
+                  <p className="mt-1 text-xs leading-5 text-slate-500">
+                    {action.description}
+                  </p>
+
+                </div>
+
+                <ArrowUpRight
+                  size={17}
+                  className="shrink-0 text-slate-300 transition group-hover:text-blue-600"
+                />
+
+              </Link>
+            );
+          })}
+
         </div>
       </section>
 
-      {/* Footer */}
-      <div className="border-t border-slate-200 pt-5 text-center">
-        <p className="text-xs text-slate-400">
-          Employee's Hub © 2026. All rights reserved.
-        </p>
-      </div>
+      {/* Recent Activities */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md sm:p-6 lg:p-7">
+
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+
+          <div>
+
+            <div className="flex items-center gap-2">
+
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                <Activity size={19} />
+              </div>
+
+              <h2 className="text-xl font-bold tracking-tight text-slate-800">
+                Recent Activities
+              </h2>
+
+            </div>
+
+            <p className="mt-2 text-sm text-slate-500">
+              Latest updates from your organization.
+            </p>
+
+          </div>
+
+          <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+            Latest Updates
+          </span>
+
+        </div>
+
+        <div className="divide-y divide-slate-100">
+
+          {activities.map((activity, index) => {
+            const Icon = activity.icon;
+
+            return (
+              <div
+                key={index}
+                className="group flex items-center gap-4 py-5 first:pt-0 last:pb-0"
+              >
+
+                <div
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${activity.color} transition group-hover:scale-105`}
+                >
+                  <Icon size={20} />
+                </div>
+
+                <div className="min-w-0 flex-1">
+
+                  <h3 className="text-sm font-semibold text-slate-800">
+                    {activity.title}
+                  </h3>
+
+                  <p className="mt-1 text-xs leading-5 text-slate-500 sm:text-sm">
+                    {activity.description}
+                  </p>
+
+                </div>
+
+                <span className="flex shrink-0 items-center gap-1.5 text-xs text-slate-400">
+                  <Clock size={14} />
+                  {activity.time}
+                </span>
+
+              </div>
+            );
+          })}
+
+        </div>
+      </section>
 
     </div>
   );

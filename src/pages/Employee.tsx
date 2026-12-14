@@ -1,6 +1,23 @@
 
 import { useState } from "react";
-import { Plus,Search,Users,X,User,Mail,Phone,Briefcase,CalendarDays,Building2,MapPin,IndianRupee,Eye,Pencil,Trash2, } from "lucide-react";
+import {
+  Plus,
+  Search,
+  Users,
+  X,
+  User,
+  Mail,
+  Phone,
+  Briefcase,
+  CalendarDays,
+  Building2,
+  MapPin,
+  IndianRupee,
+  Pencil,
+  Trash2,
+  ArrowLeft,
+} from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 type EmployeeData = {
   id: string;
@@ -31,6 +48,8 @@ const initialForm: EmployeeData = {
 };
 
 function Employee() {
+  const navigate = useNavigate();
+
   const [showModal, setShowModal] = useState(false);
   const [search, setSearch] = useState("");
   const [employees, setEmployees] = useState<EmployeeData[]>([]);
@@ -110,24 +129,40 @@ function Employee() {
 
       {/* Header */}
 
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-800">
-            Employees
-          </h1>
+      <div className="space-y-4">
 
-          <p className="mt-1 text-sm text-slate-500">
-            Manage your employee records.
-          </p>
-        </div>
+        {/* Back to Home Button */}
 
         <button
-          onClick={openAddModal}
-          className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
+          type="button"
+          onClick={() => navigate("/dashboard")}
+          className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 shadow-sm transition hover:bg-slate-50 hover:text-blue-600"
         >
-          <Plus size={18} />
-          Add Employee
+          <ArrowLeft size={18} />
+          Back to Home
         </button>
+
+        {/* Page Heading */}
+
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold text-slate-800">
+              Employees
+            </h1>
+
+            <p className="mt-1 text-sm text-slate-500">
+              Manage your employee records.
+            </p>
+          </div>
+
+          <button
+            onClick={openAddModal}
+            className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
+          >
+            <Plus size={18} />
+            Add Employee
+          </button>
+        </div>
       </div>
 
       {/* Employee List */}
