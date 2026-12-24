@@ -17,7 +17,7 @@ const navigation = [
     items: [
       {
         name: "Dashboard",
-        path: "/",
+        path: "/dashboard",
         icon: LayoutDashboard,
       },
       {

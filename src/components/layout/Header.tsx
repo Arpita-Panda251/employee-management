@@ -12,6 +12,8 @@ import {
   CheckCheck,
   X,
   Info,
+  LogOut,
+  Settings,
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
@@ -62,6 +64,7 @@ const initialNotifications: Notification[] = [
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
 
   const [notifications, setNotifications] =
     useState<Notification[]>(initialNotifications);
@@ -74,6 +77,7 @@ function Header() {
   const notificationRef = useRef<HTMLDivElement>(null);
   const notificationButtonRef = useRef<HTMLButtonElement>(null);
   const popupRef = useRef<HTMLDivElement>(null);
+  const profileRef = useRef<HTMLDivElement>(null);
 
   const unreadCount = notifications.filter(
     (notification) => !notification.read
@@ -85,11 +89,9 @@ function Header() {
 
     const updatePosition = () => {
       const button = notificationButtonRef.current;
-
       if (!button) return;
 
       const rect = button.getBoundingClientRect();
-
       const popupWidth = Math.min(420, window.innerWidth - 32);
 
       const left = Math.max(
@@ -117,7 +119,7 @@ function Header() {
     };
   }, [isOpen]);
 
-  // Close dropdown when clicking outside
+  // Close notification dropdown when clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       const target = event.target as Node;
@@ -136,6 +138,26 @@ function Header() {
 
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  // Close profile dropdown when clicking outside
+  useEffect(() => {
+    function handleProfileClickOutside(event: MouseEvent) {
+      const target = event.target as Node;
+
+      if (!profileRef.current?.contains(target)) {
+        setIsProfileOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleProfileClickOutside);
+
+    return () => {
+      document.removeEventListener(
+        "mousedown",
+        handleProfileClickOutside
+      );
     };
   }, []);
 
@@ -189,16 +211,15 @@ function Header() {
       <header className="sticky top-0 z-[100] flex min-h-[76px] w-full items-center justify-between gap-4 border-b border-slate-200/80 bg-white/95 px-4 shadow-sm backdrop-blur-md sm:px-6 lg:px-8">
 
         {/* Header Title */}
-        {/* Header Title */}
-<div className="min-w-0 flex-1 pl-8 sm:pl-12 lg:pl-16">
-  <h2 className="text-lg font-bold tracking-tight text-slate-800 sm:text-xl">
-    Employee Management
-  </h2>
+        <div className="min-w-0 flex-1 pl-8 sm:pl-12 lg:pl-16">
+          <h2 className="text-lg font-bold tracking-tight text-slate-800 sm:text-xl">
+            Employee Management
+          </h2>
 
-  <p className="hidden text-xs text-slate-500 sm:block">
-    Manage your organization and workforce
-  </p>
-</div>
+          <p className="hidden text-xs text-slate-500 sm:block">
+            Manage your organization and workforce
+          </p>
+        </div>
 
         {/* Header Actions */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-4">
@@ -244,27 +265,65 @@ function Header() {
           {/* Divider */}
           <div className="hidden h-9 w-px bg-slate-200 sm:block" />
 
-          {/* Admin Profile */}
-          <Link
-            to="/admin-profile"
-            onClick={() => setIsOpen(false)}
-            aria-label="Open Admin Profile"
-            className="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-slate-50 sm:gap-3 sm:px-2"
-          >
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50">
-              <UserCircle size={29} className="text-blue-600" />
-            </div>
+          {/* Admin Profile Dropdown */}
+          <div className="relative" ref={profileRef}>
+            <button
+              type="button"
+              onClick={() => setIsProfileOpen((previous) => !previous)}
+              aria-label="Admin profile menu"
+              aria-expanded={isProfileOpen}
+              className="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-slate-50 sm:gap-3 sm:px-2"
+            >
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50">
+                <UserCircle size={29} className="text-blue-600" />
+              </div>
 
-            <div className="hidden text-left sm:block">
-              <p className="text-sm font-semibold text-slate-800">
-                Admin User
-              </p>
+              <div className="hidden text-left sm:block">
+                <p className="text-sm font-semibold text-slate-800">
+                  Admin User
+                </p>
 
-              <p className="text-xs text-slate-500">
-                Administrator
-              </p>
-            </div>
-          </Link>
+                <p className="text-xs text-slate-500">
+                  Administrator
+                </p>
+              </div>
+            </button>
+
+            {/* Profile Menu */}
+            {isProfileOpen && (
+              <div className="absolute right-0 top-full z-[200] mt-3 w-56 overflow-hidden rounded-xl border border-slate-200 bg-white py-2 shadow-xl">
+
+                <div className="border-b border-slate-100 px-4 py-3">
+                  <p className="text-sm font-semibold text-slate-800">
+                    Admin User
+                  </p>
+                  <p className="text-xs text-slate-500 mt-1">
+                    Administrator
+                  </p>
+                </div>
+
+                <Link
+                  to="/admin-profile"
+                  onClick={() => setIsProfileOpen(false)}
+                  className="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
+                >
+                  <Settings size={18} />
+                  Admin Profile
+                </Link>
+
+                <div className="my-1 border-t border-slate-100" />
+
+                <Link
+                  to="/logout"
+                  onClick={() => setIsProfileOpen(false)}
+                  className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-red-600 transition hover:bg-red-50"
+                >
+                  <LogOut size={18} />
+                  Logout
+                </Link>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 

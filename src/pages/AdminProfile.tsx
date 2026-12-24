@@ -261,14 +261,16 @@ function AdminProfile() {
         </div>
 
         {/* Back to Home Button */}
-        <button
-          type="button"
-          onClick={() => navigate("/")}
-          className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600"
-        >
-          <ArrowLeft size={17} />
-          Back to Home
-        </button>
+        
+<button
+  type="button"
+  onClick={() => navigate("/dashboard")}
+  className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+>
+  <ArrowLeft size={17} />
+  Back to Home
+</button>
+
 
       </div>
 
